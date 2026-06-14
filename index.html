@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Давид Цвілюк — фотограф дитячих свят</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #15171C;
+    --bg2: #1D2027;
+    --paper: #F2F0EA;
+    --pink: #FF4D6D;
+    --green: #8CF28A;
+    --yellow: #FFD23F;
+    --blue: #6FE0F2;
+    --line: rgba(242,240,234,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 88% 6%, rgba(255,77,109,0.16), transparent 38%),
+      radial-gradient(circle at 8% 70%, rgba(140,242,138,0.10), transparent 42%);
+  }
+
+  .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 6vw;
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .brand span {
+    color: var(--bg);
+    background: var(--pink);
+    padding: 1px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    margin-left: 28px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    padding-bottom: 2px;
+  }
+
+  nav a:hover, nav a:focus-visible { border-color: var(--yellow); color: var(--yellow); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 3vh 6vw 9vh;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4vw;
+    align-items: center;
+  }
+
+  .hero-text .label { display: block; margin-bottom: 18px; }
+
+  .hero-text h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6.2vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .hero-text h1 .hl {
+    color: var(--bg);
+    background: var(--green);
+    padding: 0.05em 0.22em;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+    box-shadow: 6px 6px 0 var(--pink);
+    border-radius: 6px;
+  }
+
+  .hero-text p.tag {
+    margin-top: 28px;
+    font-size: 1.08rem;
+    max-width: 40ch;
+    line-height: 1.6;
+    color: rgba(242,240,234,0.74);
+  }
+
+  .hero-cta {
+    margin-top: 36px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 999px;
+    border: 2px solid var(--paper);
+    color: var(--paper);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .btn.primary {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--bg);
+  }
+
+  .btn.primary:hover { background: var(--yellow); border-color: var(--yellow); transform: translateY(-2px); }
+  .btn:not(.primary):hover { background: var(--paper); color: var(--bg); transform: translateY(-2px); }
+
+  .hero-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    transform: rotate(2deg);
+    box-shadow: 14px 18px 0 rgba(255,77,109,0.35);
+    border: 3px solid var(--bg2);
+  }
+
+  .hero-frame img {
+    display: block;
+    width: 100%;
+    height: 62vh;
+    min-height: 380px;
+    object-fit: cover;
+  }
+
+  .hero-frame .frame-tag {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    background: var(--yellow);
+    color: var(--bg);
+    padding: 7px 16px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+  }
+
+  /* ===== CONTACT SHEET / GALLERY ===== */
+  .sheet {
+    padding: 7vh 6vw 10vh;
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 5vh;
+    flex-wrap: wrap;
+  }
+
+  .sheet-head h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .sheet-head h2 .hl2 {
+    color: var(--pink);
+  }
+
+  .sheet-head p {
+    max-width: 36ch;
+    color: rgba(242,240,234,0.6);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .roll {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 11vw;
+    gap: 18px;
+  }
+
+  .frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg2);
+    border: 3px solid var(--bg2);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+    filter: saturate(1.04);
+  }
+
+  .frame:hover {
+    transform: translateY(-4px);
+  }
+
+  .frame:nth-child(6n+1):hover { border-color: var(--pink); }
+  .frame:nth-child(6n+2):hover { border-color: var(--green); }
+  .frame:nth-child(6n+3):hover { border-color: var(--yellow); }
+  .frame:nth-child(6n+4):hover { border-color: var(--blue); }
+  .frame:nth-child(6n+5):hover { border-color: var(--pink); }
+  .frame:nth-child(6n+6):hover { border-color: var(--green); }
+
+  .frame:hover img {
+    transform: scale(1.025);
+  }
+
+  .frame .frame-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(-6px) rotate(-2deg);
+    transition: all 0.25s ease;
+  }
+
+  .frame:nth-child(6n+1) .frame-label { background: var(--green); }
+  .frame:nth-child(6n+2) .frame-label { background: var(--yellow); }
+  .frame:nth-child(6n+3) .frame-label { background: var(--pink); }
+  .frame:nth-child(6n+4) .frame-label { background: var(--blue); }
+  .frame:nth-child(6n+5) .frame-label { background: var(--green); }
+  .frame:nth-child(6n+6) .frame-label { background: var(--yellow); }
+
+  .frame:hover .frame-label {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  /* grid placements — asymmetric layout */
+  .f1 { grid-column: 1 / 4; grid-row: span 2; }
+  .f2 { grid-column: 4 / 7; grid-row: span 3; }
+  .f3 { grid-column: 1 / 3; grid-row: span 2; }
+  .f4 { grid-column: 3 / 4; grid-row: span 2; }
+  .f5 { grid-column: 4 / 6; grid-row: span 2; }
+  .f6 { grid-column: 6 / 7; grid-row: span 2; }
+
+  /* ===== CONTACT / FOOTER ===== */
+  .contact {
+    margin: 0 6vw;
+    padding: 7vh 6vw;
+    border-radius: 24px;
+    background: var(--bg2);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 6vw;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 50%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(255,77,109,0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact h2 .hl3 {
+    color: var(--bg);
+    background: var(--blue);
+    padding: 0.05em 0.22em;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+    border-radius: 6px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+
+  .contact-row .label { margin: 0; }
+
+  .contact-row a {
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .contact-row a:hover { color: var(--yellow); border-color: var(--yellow); }
+
+  footer {
+    padding: 24px 6vw 36px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(242,240,234,0.4);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 880px) {
+    header { padding: 22px 5vw; }
+    nav a { margin-left: 16px; }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 6vh;
+    }
+
+    .hero-frame { order: -1; transform: rotate(1deg); box-shadow: 8px 10px 0 rgba(255,77,109,0.35); }
+    .hero-frame img { height: 48vh; min-height: 320px; }
+
+    .roll {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 42vw;
+      gap: 12px;
+    }
+
+    .f1, .f2, .f3, .f4, .f5, .f6 {
+      grid-column: auto;
+      grid-row: span 1;
+    }
+    .f1, .f2 { grid-column: 1 / 3; grid-row: span 2; }
+
+    .contact {
+      grid-template-columns: 1fr;
+      gap: 5vh;
+      margin: 0 4vw;
+      padding: 6vh 6vw;
+      border-radius: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    nav { display: none; }
+    .roll { grid-auto-rows: 56vw; }
+    .contact-row a { font-size: 1.2rem; }
+    .hero-text h1 .hl { box-shadow: 4px 4px 0 var(--pink); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  a:focus-visible, .frame:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Давид <span>Цвілюк</span></div>
+  <nav>
+    <a href="#work">Роботи</a>
+    <a href="#contact">Контакти</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="label">Фотограф · дитячі свята</span>
+      <h1>Свято триває один день.<br><span class="hl">Кадри</span> залишаються назавжди.</h1>
+      <p class="tag">Знімаю ранки, дні народження та анімаційні програми — живі емоції, реквізит, костюми, гостей і головних героїв дня. Без постановки, з настроєм.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#work">Дивитись роботи</a>
+        <a class="btn" href="#contact">Зв'язатися</a>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <img src="images/web/DSC03040.jpg" alt="Група дітей сидить на колінах на підлозі у ігровій кімнаті, дивляться вгору із зацікавленням" loading="eager">
+      <span class="frame-tag">кадр 01</span>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="work">
+  <div class="sheet-head">
+    <h2>Контрольний <span class="hl2">лист</span></h2>
+    <p>Кадри з останніх програм — від загального плану до великих емоцій. Кожне замовлення — це повний фоторепортаж свята, тут лише невеличка добірка для прикладу.</p>
+  </div>
+
+  <div class="roll">
+    <div class="frame f1">
+      <img src="images/web/1781454230238_DSC_0124.jpg" alt="Великий план: хлопчик з аквагримом стоїть між двома аніматорами у зелених костюмах" loading="lazy">
+      <span class="frame-label">портрет</span>
+    </div>
+    <div class="frame f2">
+      <img src="images/web/1781454525795_DSC03654.jpg" alt="Дiвчинка б'є по рожевiй пiньяті, поруч мама знiмає на телефон" loading="lazy">
+      <span class="frame-label">подія</span>
+    </div>
+    <div class="frame f3">
+      <img src="images/web/1781454500507_DSC03529.jpg" alt="Аніматор у костюмі крипера грає з хлопчиком у м'яч на спортивному маті" loading="lazy">
+      <span class="frame-label">дія</span>
+    </div>
+    <div class="frame f4">
+      <img src="images/web/1781454489003_DSC03457.jpg" alt="Мама нiжно цiлує доньку у платтi з iграшковою совою в руках" loading="lazy">
+      <span class="frame-label">момент</span>
+    </div>
+    <div class="frame f5">
+      <img src="images/web/1781454439651_DSC_0074__2_.jpg" alt="Профiльний портрет хлопчика з аквагримом у вигляді крипера" loading="lazy">
+      <span class="frame-label">крупно</span>
+    </div>
+    <div class="frame f6">
+      <img src="images/web/1781454392835_DSC_0531__1_.jpg" alt="Дiвчинка iз цiкавiстю розфарбовує м'яку iграшку за столом" loading="lazy">
+      <span class="frame-label">деталі</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Хочете такі кадри з <span class="hl3">вашого</span> свята?</h2>
+  <div class="contact-links">
+    <div class="contact-row">
+      <span class="label">Телефон</span>
+      <a href="tel:+380993729741">+380 99 372 97 41</a>
+    </div>
+    <div class="contact-row">
+      <span class="label">Telegram</span>
+      <a href="https://t.me/ladno241" target="_blank" rel="noopener">@ladno241</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© Давид Цвілюк — фотограф</span>
+  <span>портфоліо · святкова фотозйомка</span>
+</footer>
+
+</body>
+</html>
